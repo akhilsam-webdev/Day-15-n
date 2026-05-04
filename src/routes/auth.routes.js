@@ -82,14 +82,14 @@ authRouter.post("/login", async (req, res) => {
   });
 });
 
-authRouter.get("/get-me",async(req,res)=>{
-    const  token = req.cookies.token
-    const decoded = jwt.verify(token,process.env.JWT_SECRET)
-    const user = await userModel.findById(decoded.id)
-    res.status(200).json({
-        msg:"user cookie fetched successfully",
-        user
-    })
-})
+authRouter.get("/get-me", async (req, res) => {
+  const token = req.cookies.token;
+  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  const user = await userModel.findById(decoded.id);
+  res.status(200).json({
+    msg: "user cookie fetched successfully",
+    user,
+  });
+});
 
 module.exports = authRouter;
